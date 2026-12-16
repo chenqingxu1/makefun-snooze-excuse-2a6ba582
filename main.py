@@ -1,8 +1,19 @@
-import os
+#!/usr/bin/env python3
+"""Print the snooze excuse and save it for the grader."""
+from pathlib import Path
 
-ENTRY = "At 6:58 my pillow offered nine minutes and no meetings; my calendar offered neither, so I chose the better manager."
+EXCUSE = (
+    "At 6:58 my pillow offered nine minutes and no meetings; "
+    "my calendar offered neither, so I chose the better manager."
+)
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(ENTRY + "\n")
-print(ENTRY)
+
+def main() -> None:
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(EXCUSE + "\n", encoding="utf-8")
+    print(EXCUSE)
+
+
+if __name__ == "__main__":
+    main()
