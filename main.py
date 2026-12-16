@@ -1,5 +1,3 @@
-"""One-line excuse for hitting snooze, for the make.fun bounty."""
-
 import os
 
 ENTRY = "At 6:58 my pillow offered nine minutes and no meetings; my calendar offered neither, so I chose the better manager."
